@@ -11,6 +11,43 @@
     });
   });
 
+  // One-click coupon copy
+  document.querySelectorAll('.btn-copy').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var code = button.getAttribute('data-coupon') || 'FENIXCRIPTO';
+      var originalText = button.textContent;
+
+      function showCopied() {
+        button.textContent = 'Cupom copiado! ✓';
+        button.classList.add('is-copied');
+        setTimeout(function () {
+          button.textContent = originalText;
+          button.classList.remove('is-copied');
+        }, 2500);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(showCopied).catch(function () {
+          fallbackCopy(code, showCopied);
+        });
+      } else {
+        fallbackCopy(code, showCopied);
+      }
+    });
+  });
+
+  function fallbackCopy(text, done) {
+    var input = document.createElement('input');
+    input.value = text;
+    document.body.appendChild(input);
+    input.select();
+    try {
+      document.execCommand('copy');
+    } catch (_) {}
+    document.body.removeChild(input);
+    done();
+  }
+
   // Preserve campaign tracking parameters (utm_*, gclid, src, sck) on checkout links
   var allowedParams = [
     'utm_source',
