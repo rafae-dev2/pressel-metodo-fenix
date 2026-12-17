@@ -293,8 +293,25 @@ a {
 }
 
 .hero-card h2 {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
+  margin-bottom: 0;
+}
+
+.hero-card-producer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   margin-bottom: 1.25rem;
+}
+
+.hero-producer-photo {
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--border-accent);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
+  flex-shrink: 0;
 }
 
 .hero-checklist {
@@ -597,25 +614,19 @@ a {
 /* Author */
 .author-box {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: 150px 1fr;
   gap: 2rem;
   align-items: center;
   max-width: 880px;
 }
 
-.author-badge {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.08));
+.author-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 18px;
+  object-fit: cover;
   border: 2px solid var(--border-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--accent-strong);
+  box-shadow: 0 14px 36px rgba(245, 158, 11, 0.22);
 }
 
 .author-content p:last-child {
@@ -900,7 +911,11 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .author-badge,
+  .author-photo {
+    width: 116px;
+    height: 116px;
+  }
+
   .guarantee-seal {
     width: 84px;
     height: 84px;
